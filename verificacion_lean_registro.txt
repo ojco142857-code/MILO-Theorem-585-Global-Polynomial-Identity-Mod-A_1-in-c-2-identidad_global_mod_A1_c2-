@@ -1,0 +1,20 @@
+﻿=== REGISTRO DE VERIFICACION FORMAL — TEOREMA #585 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-20 12:04:47
+TOOLCHAIN: leanprover/lean4:v4.36.0 + Mathlib v4.36.0 (serie, LEAN_NUM_THREADS=1, -j 1)
+PAQUETE: Teorema585IdentidadGlobalA1C2
+
+--- [1/2] Teorema585IdentidadGlobalA1C2.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_9.identidad_global_mod_A1_c2' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_1: 0
+
+--- [2/2] Teorema585IdentidadGlobalA1C2Verificado.lean ---
+'Teorema585IdentidadGlobalA1C2Verificado.generalizacion_anillo_conmutativo_585' depends on axioms: [propext, Quot.sound]
+'Teorema585IdentidadGlobalA1C2Verificado.divisibilidad_y_extraccion_KA_585' depends on axioms: [propext, Quot.sound]
+'Teorema585IdentidadGlobalA1C2Verificado.identidad_norma_SJ_y_cauchy_schwarz_585' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema585IdentidadGlobalA1C2Verificado.testigo_realizacion_y_necesidad_585' depends on axioms: [propext]
+'Teorema585IdentidadGlobalA1C2Verificado.teorema_585_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0

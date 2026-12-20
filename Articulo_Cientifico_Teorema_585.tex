@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Identidad polin\'omica global m\'odulo $A_1$ en $c = 2$ con $q$ central y extracci\'on de $K_A$}\\[0.4em]
+\large Teorema \#585 del \'Indice Maestro de MILO (\path{identidad_global_mod_A1_c2})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026 (Honda, Tolima)}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del problema abierto de los cuadrados m\'agicos $3 \times 3$ de nueve cuadrados perfectos enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), se presenta el desarrollo algebraico completo y la verificaci\'on formal en Lean~4.36.0 + Mathlib del \textbf{Teorema \#585 de MILO} (\path{identidad_global_mod_A1_c2}, Secci\'on~8.9). En la rama $c = 2$ con primo central $q$ ---v\'alida simult\'aneamente para los reg\'imenes $h = 1$ y $h > 1$--- el teorema deduce la identidad global $P^2((w_0 m)^2 - F^4 Q z_0^2) = F^2 A_1 (\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I)$ a partir de la norma $A_1^2 + B_1^2 = P^2 Q$, la parametrizaci\'on pitag\'orica $(\eta S, s_J J)$ y la ecuaci\'on maestra del eje. Como extensi\'on estructural se formalizan cuatro motores: generalizaci\'on a todo anillo conmutativo $R$, extracci\'on exacta del entero $K_A$ mediante cancelaci\'on de $A_1$ (puente directo hacia la cota universal $P^2 < 289 F^4 Q^3$), identidad de norma con cota exacta de Cauchy--Schwarz, y realizaci\'on entera no trivial ($I = 3$, $LHS = RHS = 620$, $K_A = 310$) junto con un contraejemplo de necesidad de la hip\'otesis de norma ($621 \ne 620$).
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos $3 \times 3$ de cuadrados, rama $c = 2$, identidad global m\'odulo $A_1$, extracci\'on de $K_A$, desigualdad de Cauchy--Schwarz, Lean~4.36.0, Mathlib, Proyecto MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema de los cuadrados m\'agicos $3 \times 3$ de cuadrados perfectos plantea si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados $+z^2 > 0$, formando una matriz primitiva ($\gcd = 1$), satisfagan que las ocho sumas (tres filas, tres columnas y dos diagonales) coincidan con $3 E$. El marco de referencia est\'andar en la literatura incluye a Bremner~\cite{bremner}, Cain~\cite{cain}, Rome y Yamagishi~\cite{romeyamagishi} y Auel y Singer~\cite{auelsinger}.
+
+En el Proyecto MILO, tras el cierre incondicional de $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$), el an\'alisis del nivel triprimo $N_3$ ($\omega(E) = 3$) en la Secci\'on~8.9 (\path{FORMAL_N3/AuditoriaSeccion8_9.lean}) estudia la rama $c = 2$ con primo central $q$. El paso algebraico decisivo que unifica los casos $h = 1$ y $h > 1$ y habilita la cota superior universal $P^2 < 289 F^4 Q^3$ (\path{cota_universal_P_c2}) es el Teorema~\#585.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#585 (\path{identidad_global_mod_A1_c2}).}
+Para cualesquiera enteros $P, F, Q, S, J, I, u_t, z_0, A_1, B_1, w_0, m, \eta, s_J, s_d \in \mathbb{Z}$ tales que
+\begin{align*}
+A_1^2 + B_1^2 &= P^2 Q, \\
+\eta S &= u_t^2 - F^2 z_0^2, \\
+s_J J &= 2 F z_0 u_t, \\
+F^2 (A_1 u_t + B_1 F z_0)^2 + 4 s_d F^2 w_0 m z_0 I A_1 &= P^2 (w_0 m)^2,
+\end{align*}
+se satisface exactamente la identidad polin\'omica global:
+\[
+P^2 \bigl((w_0 m)^2 - F^4 Q z_0^2\bigr) = F^2 A_1 \bigl(\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I\bigr).
+\]
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#585 y sus cuatro motores cierran incondicionalmente la identidad global m\'odulo $A_1$, su extensi\'on a anillos conmutativos, la extracci\'on cancelada de $K_A$ y la cota de Cauchy--Schwarz asociada en la rama $c = 2$ con $q$ central. No cierran por s\'i solos el nivel global $N_3$ ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section{Cancelaci\'on exacta de $B_1^2$ y puente hacia $P^2 < 289 F^4 Q^3$}
+
+El mecanismo central del Teorema~\#585 consiste en eliminar el t\'ermino $F^4 B_1^2 z_0^2$ que impide inicialmente factorizar $A_1$ en la ecuaci\'on maestra:
+\begin{enumerate}
+\item Reescribiendo $P^2((w_0 m)^2 - F^4 Q z_0^2) = P^2 (w_0 m)^2 - F^4 z_0^2 (P^2 Q)$, se sustituyen simult\'aneamente la ecuaci\'on maestra y la norma $P^2 Q = A_1^2 + B_1^2$.
+\item Al desarrollar $F^2(A_1 u_t + B_1 F z_0)^2 = F^2 A_1^2 u_t^2 + 2 F^3 A_1 B_1 u_t z_0 + F^4 B_1^2 z_0^2$, el t\'ermino cuadr\'atico en $B_1$ cancela exactamente con $-F^4 z_0^2 B_1^2$, dejando un factor com\'un global $F^2 A_1$:
+\[
+F^2 A_1 \bigl((u_t^2 - F^2 z_0^2) A_1 + (2 F z_0 u_t) B_1 + 4 s_d w_0 m z_0 I\bigr).
+\]
+\item Sustituyendo $\eta S = u_t^2 - F^2 z_0^2$ y $s_J J = 2 F z_0 u_t$ se obtiene exactamente la conclusi\'on del Teorema~\#585. El mismo c\'alculo vale sobre cualquier anillo conmutativo unitario $R$ (Motor~1, \path{generalizacion_anillo_conmutativo_585}).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Motor 2 (Extracci\'on de $K_A$ y cancelaci\'on de $A_1$).}
+De la identidad global siguen de inmediato las divisibilidades $A_1 \mid P^2((w_0 m)^2 - F^4 Q z_0^2)$ y $F^2 \mid P^2((w_0 m)^2 - F^4 Q z_0^2)$. Cuando $\mathrm{IsCoprime}\, A_1\, P$ y $A_1 \ne 0$, resulta $\mathrm{IsCoprime}\, A_1\, (P^2)$, por lo que $A_1$ divide exactamente a $(w_0 m)^2 - F^4 Q z_0^2$. Escribiendo $(w_0 m)^2 - F^4 Q z_0^2 = A_1 K_A$ y cancelando el factor no nulo $A_1$ en $\mathbb{Z}$, se recupera literalmente la ecuaci\'on de entrada de \path{cota_universal_P_c2}:
+\[
+P^2 K_A = F^2 \bigl(\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I\bigr).
+\]
+
+\section{Identidad de norma, Cauchy--Schwarz y testigos exactos}
+
+El Motor~3 (\path{identidad_norma_SJ_y_cauchy_schwarz_585}) enlaza las hip\'otesis de \#585 con la acotaci\'on cuadr\'atica empleada en la Secci\'on~8.9:
+\begin{align*}
+(\eta S)^2 + (s_J J)^2 &= (u_t^2 - F^2 z_0^2)^2 + (2 F z_0 u_t)^2 = (u_t^2 + F^2 z_0^2)^2, \\
+(\eta S A_1 + s_J J B_1)^2 + (\eta S B_1 - s_J J A_1)^2 &= (u_t^2 + F^2 z_0^2)^2 P^2 Q,
+\end{align*}
+lo que implica la cota de Cauchy--Schwarz $(\eta S A_1 + s_J J B_1)^2 \le (u_t^2 + F^2 z_0^2)^2 P^2 Q$.
+
+En el Motor~4 (\path{testigo_realizacion_y_necesidad_585}), verificado tambi\'en en SymPy (\path{PRUEBAS/verificar_teorema_585_sympy.py}, \path{TEOREMA_585_SYMPY_OK}), se certifica una realizaci\'on entera no trivial con $I = 3 \ne 0$:
+\[
+(P, F, Q, A_1, B_1, u_t, z_0, S, J, w_0, m, I, \eta, s_J, s_d) = (1, 1, 5, 2, 1, 2, 1, 3, 4, 5, 5, 3, 1, 1, 1),
+\]
+donde $2^2 + 1^2 = 5$, $3 = 2^2 - 1^2$, $4 = 2 \cdot 2$, $5^2 + 4 \cdot 25 \cdot 3 \cdot 2 = 625 = 25^2$, ambos miembros del Teorema~\#585 valen $620$, y la extracci\'on entrega $K_A = 620 / 2 = 310$. Al perturbar $Q = 5$ a $Q = 4$ (violando \path{hnorm}), el miembro izquierdo pasa a $621 \ne 620$, demostrando la necesidad estricta de \path{hnorm}.
+
+\section{Papel en la cadena de la Secci\'on 8.9 hacia $P^2 < 289 F^4 Q^3$}
+
+La importancia estructural del Teorema~\#585 dentro de \path{FORMAL_N3/AuditoriaSeccion8_9.lean} radica en que constituye el eslab\'on algebraico exacto entre la ecuaci\'on maestra del eje y la cota superior universal \path{cota_universal_P_c2} ($P^2 < 289 F^4 Q^3$), v\'alida tanto para $h = 1$ como para $h > 1$. Una vez que el Motor~2 extrae $K_A \ne 0$ con
+\[
+P^2 K_A = F^2 \bigl((\eta S A_1 + s_J J B_1) + 4 s_d w_0 m z_0 I\bigr) = F^2 (X + Y),
+\]
+el Motor~3 acota $|X| \le P Q^{3/2}$ (cuando $u_t^2 + F^2 z_0^2 = Q$), mientras que las cotas geom\'etricas de la Secci\'on~8.9 ($w_0^2 m^2 < 16 F^2 Q^2$, $F^2 z_0^2 < Q$, $I^2 < P^2$) entregan $|Y| < 16 P Q^{3/2}$. Combinando ambas desigualdades mediante $(|X| + |Y|)^2 < (1 + 16)^2 P^2 Q^3 = 289 P^2 Q^3$ y $|K_A| \ge 1$, resulta inmediatamente $P^4 \le P^4 K_A^2 = F^4 (X + Y)^2 < 289 F^4 P^2 Q^3$, de donde $P^2 < 289 F^4 Q^3$.
+
+\begin{center}
+\small
+\begin{tabular}{|c|p{6.0cm}|p{6.8cm}|}
+\hline
+\textbf{Hip.} & \textbf{Relaci\'on algebraica} & \textbf{Funci\'on exacta en el Teorema \#585} \\
+\hline
+\path{hnorm} & $A_1^2 + B_1^2 = P^2 Q$ & Cancela el t\'ermino $F^4 B_1^2 z_0^2$ del binomio. \\
+\path{hS} & $\eta S = u_t^2 - F^2 z_0^2$ & Identifica el coeficiente lineal de $A_1$. \\
+\path{hJ} & $s_J J = 2 F z_0 u_t$ & Identifica el coeficiente lineal de $B_1$. \\
+\path{hmaster} & $F^2(A_1 u_t + B_1 F z_0)^2 + 4 s_d F^2 w_0 m z_0 I A_1 = P^2 (w_0 m)^2$ & Introduce $(w_0 m)^2$ y el t\'ermino de acoplamiento en $I$. \\
+\hline
+\end{tabular}
+\tablacaption{Funci\'on algebraica de las cuatro hip\'otesis del Teorema~\#585.}
+\label{tab:hip585}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) concluy\'o con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}. La Tabla~\ref{tab:lean585} detalla todas las declaraciones y los axiomas reportados por \path{#print axioms}.
+
+\begin{center}
+\small
+\begin{tabular}{|p{5.2cm}|p{5.6cm}|p{3.4cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas} \\
+\hline
+\path{identidad_global_mod_A1_c2} & Enunciado oficial del Teorema \#585 en $\mathbb{Z}$. & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{generalizacion_anillo_conmutativo_585} & Extensi\'on a cualquier anillo conmutativo $R$. & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{divisibilidad_y_extraccion_KA_585} & Divisibilidades por $A_1, F^2$ y extracci\'on de $K_A$. & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{identidad_norma_SJ_y_cauchy_schwarz_585} & Norma $(\eta S)^2 + (s_J J)^2$ y cota Cauchy--Schwarz. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{testigo_realizacion_y_necesidad_585} & Realizaci\'on entera ($620$, $I = 3$) y necesidad de \path{hnorm}. & \path{propext} \\
+\hline
+\path{teorema_585_maestro} & S\'intesis unificada del Teorema \#585 y motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean~4.36.0 + Mathlib para el Teorema~\#585.}
+\label{tab:lean585}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297.
+\bibitem{cain} A. J. Cain, \emph{Three-by-three magic squares of squares}, manuscrito de referencia sobre el problema $9/9$.
+\bibitem{romeyamagishi} N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, prepublicaci\'on aritm\'etica sobre configuraciones de cuadrados.
+\bibitem{auelsinger} A. Auel y D. Singer, \emph{Arithmetic geometry of $3 \times 3$ magic squares of squares}, an\'alisis geom\'etrico de variedades asociadas.
+\bibitem{milo_fuente} Proyecto MILO, \path{FORMAL_N3/AuditoriaSeccion8_9.lean}, l\'ineas 127--143 (Secci\'on~8.9), Honda, Tolima, Colombia, 2026.
+\bibitem{milo_demo} G. A. Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#585 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_585.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}

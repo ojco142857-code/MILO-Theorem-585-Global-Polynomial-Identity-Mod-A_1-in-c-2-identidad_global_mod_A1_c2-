@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#585 de MILO}\\[0.4em]
+\large Identidad polin\'omica global m\'odulo $A_1$ en $c = 2$ con $q$ central, extracci\'on de $K_A$, Cauchy--Schwarz y realizaci\'on entera}
+\author{Guillermo Antonio Rojas Avil\'es\\
+Proyecto MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026 (Honda, Tolima)}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+En el problema de los cuadrados m\'agicos $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3 E$ y primitividad), el Proyecto MILO cerr\'o incondicionalmente los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) y organiza el estudio del nivel triprimo $N_3$ ($\omega(E) = 3$) en ramas estructurales formalizadas en Lean~4.36.0 + Mathlib. En la Secci\'on~8.9 (\path{FORMAL_N3/AuditoriaSeccion8_9.lean}), la rama $c = 2$ con primo central $q$ requiere una identidad polin\'omica global v\'alida simult\'aneamente para $h = 1$ y $h > 1$ que permita factorizar $A_1$ y preparar la cota universal $P^2 < 289 F^4 Q^3$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#585 (\path{identidad_global_mod_A1_c2}).}
+Para todos $P, F, Q, S, J, I, u_t, z_0, A_1, B_1, w_0, m, \eta, s_J, s_d \in \mathbb{Z}$, si se verifican las cuatro relaciones:
+\begin{align*}
+\text{(H1)}\;& A_1^2 + B_1^2 = P^2 Q, \\
+\text{(H2)}\;& \eta S = u_t^2 - F^2 z_0^2, \\
+\text{(H3)}\;& s_J J = 2 F z_0 u_t, \\
+\text{(H4)}\;& F^2 (A_1 u_t + B_1 F z_0)^2 + 4 s_d F^2 w_0 m z_0 I A_1 = P^2 (w_0 m)^2,
+\end{align*}
+entonces se cumple exactamente:
+\[
+P^2 \bigl((w_0 m)^2 - F^4 Q z_0^2\bigr) = F^2 A_1 \bigl(\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I\bigr).
+\]
+
+\noindent\textbf{Motores estructurales demostrados y formalizados:}
+\begin{enumerate}
+\item \emph{Motor 1 (Anillos conmutativos):} La misma demostraci\'on rige sobre cualquier anillo conmutativo unitario $R$ (\path{generalizacion_anillo_conmutativo_585}).
+\item \emph{Motor 2 (Divisibilidad y extracci\'on de $K_A$):} $A_1$ y $F^2$ dividen a $P^2((w_0 m)^2 - F^4 Q z_0^2)$; si adem\'as $\mathrm{IsCoprime}\, A_1\, P$ y $A_1 \ne 0$, existe $K_A \in \mathbb{Z}$ tal que $(w_0 m)^2 - F^4 Q z_0^2 = A_1 K_A$ y $P^2 K_A = F^2(\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I)$.
+\item \emph{Motor 3 (Norma pitag\'orica y Cauchy--Schwarz):} $(\eta S)^2 + (s_J J)^2 = (u_t^2 + F^2 z_0^2)^2$ y $(\eta S A_1 + s_J J B_1)^2 \le (u_t^2 + F^2 z_0^2)^2 P^2 Q$.
+\item \emph{Motor 4 (Realizaci\'on y necesidad):} Testigo entero no trivial con $I = 3 \ne 0$ ($LHS = RHS = 620$, $K_A = 310$) y contraejemplo de necesidad de (H1) ($Q = 4 \implies 621 \ne 620$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La presente demostraci\'on cierra incondicionalmente el Teorema~\#585 y sus cuatro motores en Lean~4.36.0 y SymPy. El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos.
+
+\section{Paso 1: Derivaci\'on paso a paso del Teorema \#585 en cualquier anillo conmutativo}
+
+Sea $R$ un anillo conmutativo (en particular $R = \mathbb{Z}$) y supongamos (H1)--(H4). Partimos del miembro izquierdo $L = P^2((w_0 m)^2 - F^4 Q z_0^2)$:
+
+\begin{enumerate}
+\item Distribuimos $P^2$ y reagrupamos el segundo sumando para aislar el producto $P^2 Q$:
+\[
+L = P^2 (w_0 m)^2 - F^4 z_0^2 (P^2 Q).
+\]
+\item Sustituimos $P^2(w_0 m)^2$ mediante (H4) y $P^2 Q$ mediante (H1):
+\[
+L = F^2 (A_1 u_t + B_1 F z_0)^2 + 4 s_d F^2 w_0 m z_0 I A_1 - F^4 z_0^2 (A_1^2 + B_1^2).
+\]
+\item Desarrollamos el cuadrado del binomio en el primer t\'ermino:
+\[
+F^2 (A_1 u_t + B_1 F z_0)^2 = F^2 A_1^2 u_t^2 + 2 F^3 A_1 B_1 u_t z_0 + F^4 B_1^2 z_0^2.
+\]
+\item Al restar $F^4 z_0^2 A_1^2 + F^4 z_0^2 B_1^2$, el t\'ermino $+F^4 B_1^2 z_0^2$ se cancela id\'enticamente con $-F^4 z_0^2 B_1^2$:
+\begin{align*}
+L &= F^2 A_1^2 u_t^2 + 2 F^3 A_1 B_1 u_t z_0 + 4 s_d F^2 w_0 m z_0 I A_1 - F^4 z_0^2 A_1^2 \\
+&= F^2 A_1 \bigl((u_t^2 - F^2 z_0^2) A_1 + (2 F z_0 u_t) B_1 + 4 s_d w_0 m z_0 I\bigr).
+\end{align*}
+\item Aplicamos finalmente (H2) y (H3) para reemplazar $u_t^2 - F^2 z_0^2$ por $\eta S$ y $2 F z_0 u_t$ por $s_J J$:
+\[
+L = F^2 A_1 \bigl(\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I\bigr).
+\]
+\end{enumerate}
+Esto demuestra simult\'aneamente el Teorema~\#585 en $\mathbb{Z}$ y el Motor~1 en todo anillo conmutativo $R$.
+
+\medskip
+\noindent\textbf{Observaci\'on sobre la validez simult\'anea para $h = 1$ y $h > 1$.}
+En la parametrizaci\'on de la rama $c = 2$ con $q$ central de la Secci\'on~8.9, la separaci\'on entre los casos $h = 1$ y $h > 1$ afecta la forma en que se construyen las variables $(w_0, m, A_1, B_1, u_t, z_0)$, pero \emph{no} altera las cuatro relaciones polin\'omicas (H1)--(H4). Al formularse \'unicamente mediante estas cuatro identidades de anillo, el Teorema~\#585 unifica ambos reg\'imenes en una sola identidad global sin duplicar derivaciones.
+
+\section{Paso 2: Divisibilidades y extracci\'on cancelada de $K_A$}
+
+Demostramos ahora el Motor~2 (declaraci\'on \path{divisibilidad_y_extraccion_KA_585}) sobre $\mathbb{Z}$:
+
+\begin{enumerate}
+\item Sea $M = \eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I$. Por el Paso~1, $P^2((w_0 m)^2 - F^4 Q z_0^2) = A_1 (F^2 M) = F^2 (A_1 M)$. Luego $A_1 \mid P^2((w_0 m)^2 - F^4 Q z_0^2)$ y $F^2 \mid P^2((w_0 m)^2 - F^4 Q z_0^2)$.
+\item Supongamos ahora $\mathrm{IsCoprime}\, A_1\, P$ y $A_1 \ne 0$. Como la coprimalidad se preserva bajo potencias (\path{IsCoprime.pow_right}), se cumple $\mathrm{IsCoprime}\, A_1\, (P^2)$.
+\item Puesto que $A_1 \mid P^2 \cdot ((w_0 m)^2 - F^4 Q z_0^2)$ y $\mathrm{IsCoprime}\, A_1\, (P^2)$, el lema de Euclides en anillos conmutativos (\path{IsCoprime.dvd_of_dvd_mul_left}) implica
+\[
+A_1 \mid (w_0 m)^2 - F^4 Q z_0^2.
+\]
+\item Existe por tanto un entero $K_A \in \mathbb{Z}$ tal que $(w_0 m)^2 - F^4 Q z_0^2 = A_1 K_A$. Sustituyendo en el Paso~1:
+\[
+A_1 (P^2 K_A) = P^2 (A_1 K_A) = P^2((w_0 m)^2 - F^4 Q z_0^2) = A_1 (F^2 M).
+\]
+\item Como $\mathbb{Z}$ es un dominio de integridad y $A_1 \ne 0$, cancelamos $A_1$ a la izquierda para concluir
+\[
+P^2 K_A = F^2 \bigl(\eta S A_1 + s_J J B_1 + 4 s_d w_0 m z_0 I\bigr).
+\]
+\end{enumerate}
+
+\section{Paso 3: Identidad de norma de $(\eta S, s_J J)$ y desigualdad de Cauchy--Schwarz}
+
+Demostramos el Motor~3 (declaraci\'on \path{identidad_norma_SJ_y_cauchy_schwarz_585}):
+
+\begin{enumerate}
+\item Usando (H2) y (H3):
+\begin{align*}
+(\eta S)^2 + (s_J J)^2 &= (u_t^2 - F^2 z_0^2)^2 + (2 F z_0 u_t)^2 \\
+&= u_t^4 - 2 F^2 u_t^2 z_0^2 + F^4 z_0^4 + 4 F^2 u_t^2 z_0^2 \\
+&= (u_t^2 + F^2 z_0^2)^2.
+\end{align*}
+\item Aplicando la identidad de Brahmagupta--Fibonacci a $(\eta S, s_J J)$ y $(A_1, B_1)$ junto con (H1):
+\begin{align*}
+(\eta S A_1 + s_J J B_1)^2 + (\eta S B_1 - s_J J A_1)^2
+&= \bigl((\eta S)^2 + (s_J J)^2\bigr)(A_1^2 + B_1^2) \\
+&= (u_t^2 + F^2 z_0^2)^2 P^2 Q.
+\end{align*}
+\item Dado que $(\eta S B_1 - s_J J A_1)^2 \ge 0$ sobre $\mathbb{Z}$, se deduce inmediatamente la cota
+\[
+(\eta S A_1 + s_J J B_1)^2 \le (u_t^2 + F^2 z_0^2)^2 P^2 Q.
+\]
+\end{enumerate}
+
+\section{Paso 4: Realizaci\'on entera no trivial y necesidad de hip\'otesis}
+
+Comprobamos expl\'icitamente el Motor~4 (\path{testigo_realizacion_y_necesidad_585}) y la verificaci\'on simb\'olica en \path{PRUEBAS/verificar_teorema_585_sympy.py} (\path{TEOREMA_585_SYMPY_OK}):
+
+\begin{enumerate}
+\item \emph{Realizaci\'on no trivial con $I = 3 \ne 0$:} Fijemos $P = 1$, $F = 1$, $Q = 5$, $A_1 = 2$, $B_1 = 1$, $u_t = 2$, $z_0 = 1$, $S = 3$, $J = 4$, $w_0 = 5$, $m = 5$, $I = 3$ y $\eta = s_J = s_d = 1$. Comprobamos las cuatro hip\'otesis:
+\begin{align*}
+\text{(H1)}\;& 2^2 + 1^2 = 5 = 1^2 \cdot 5, &
+\text{(H2)}\;& 1 \cdot 3 = 3 = 2^2 - 1^2 \cdot 1^2, \\
+\text{(H3)}\;& 1 \cdot 4 = 4 = 2 \cdot 1 \cdot 1 \cdot 2, &
+\text{(H4)}\;& 1^2(2\cdot 2 + 1)^2 + 4 \cdot 1 \cdot 25 \cdot 3 \cdot 2 = 25 + 600 = 625 = 25^2.
+\end{align*}
+Evaluando ambos miembros del Teorema~\#585:
+\begin{align*}
+\text{MI} &= 1^2 (25^2 - 1^4 \cdot 5 \cdot 1^2) = 625 - 5 = 620, \\
+\text{MD} &= 1^2 \cdot 2 \cdot (3 \cdot 2 + 4 \cdot 1 + 4 \cdot 25 \cdot 3) = 2 \cdot 310 = 620.
+\end{align*}
+Como $\gcd(A_1, P) = \gcd(2, 1) = 1$, el Motor~2 extrae exactamente $K_A = 310$.
+\item \emph{Necesidad de (H1):} Si mantenemos todos los valores anteriores salvo $Q = 4$ (violando $2^2 + 1^2 = 5 \ne 4$), entonces el miembro izquierdo vale $25^2 - 4 = 621$, mientras el miembro derecho permanece en $620 \ne 621$.
+\end{enumerate}
+
+La Tabla~\ref{tab:testigo585} resume la comparaci\'on num\'erica exacta entre la realizaci\'on v\'alida y la perturbaci\'on que viola la hip\'otesis de norma (H1).
+
+\begin{center}
+\small
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Caso} & $Q$ & $A_1^2 + B_1^2$ & $P^2 Q$ & \textbf{MI} & \textbf{MD} & $K_A$ \\
+\hline
+Realizaci\'on v\'alida ($I = 3$) & $5$ & $5$ & $5$ & $620$ & $620$ & $310$ \\
+Perturbaci\'on sin (H1) & $4$ & $5$ & $4$ & $621$ & $620$ & --- \\
+\hline
+\end{tabular}
+\tablacaption{Comparaci\'on exacta de la realizaci\'on entera y el contraejemplo de necesidad de (H1).}
+\label{tab:testigo585}
+\end{center}
+
+\section{Paso 5: Puente hacia la cota universal $P^2 < 289 F^4 Q^3$ y simetr\'ia de signos}
+
+Combinando los Pasos~1--4 se obtiene la declaraci\'on unificada \path{teorema_585_maestro}, que acopla la identidad global, la extracci\'on de $K_A$ y la desigualdad de Cauchy--Schwarz. Desglosamos expl\'icitamente cada eslab\'on de la cadena de la Secci\'on~8.9 (\path{cota_universal_P_c2}):
+\begin{enumerate}
+\item \emph{Extracci\'on de $K_A$:} El Paso~2 proporciona el entero $K_A$ tal que $P^2 K_A = F^2 (X + Y)$, donde
+\[
+X = \eta S A_1 + s_J J B_1, \qquad Y = 4 s_d w_0 m z_0 I.
+\]
+\item \emph{Acotaci\'on de $X$ por Cauchy--Schwarz:} Del Paso~3, bajo $u_t^2 + F^2 z_0^2 = Q$ y $\eta^2 = s_J^2 = 1$, se verifica $S^2 + J^2 = Q^2$, y combin\'andolo con $A_1^2 + B_1^2 = P^2 Q$ resulta
+\[
+X^2 = (\eta S A_1 + s_J J B_1)^2 \le (S^2 + J^2)(A_1^2 + B_1^2) = Q^2 \cdot P^2 Q = P^2 Q^3.
+\]
+\item \emph{Acotaci\'on del t\'ermino residual $Y$:} En el r\'egimen de la Secci\'on~8.9 rigen las tres cotas estrictas $(w_0 m)^2 < 16 F^2 Q^2$, $F^2 z_0^2 < Q$ e $I^2 < P^2$. Multiplic\'andolas miembro a miembro y factorizando $16 = 4^2$ con $s_d^2 = 1$:
+\[
+Y^2 = 16 (w_0 m)^2 z_0^2 I^2 < 16 \cdot (16 F^2 Q^2) \cdot \frac{Q}{F^2} \cdot P^2 = 256 P^2 Q^3.
+\]
+\item \emph{Cierre cuadr\'atico para $K_A \neq 0$:} Como $X^2 \le P^2 Q^3$ y $Y^2 < 256 P^2 Q^3$, el producto cruzado satisface $(X Y)^2 < 256 P^4 Q^6$, luego $2 |X Y| < 32 P^2 Q^3$. Sumando los tres t\'erminos:
+\[
+(X + Y)^2 = X^2 + 2 X Y + Y^2 < (1 + 32 + 256) P^2 Q^3 = 289 P^2 Q^3.
+\]
+Cuando $K_A \neq 0$ se tiene $K_A^2 \ge 1$, por lo que $P^4 \le P^4 K_A^2 = (P^2 K_A)^2 = F^4 (X + Y)^2 < 289 F^4 P^2 Q^3$. Cancelando $P^2 > 0$ emerge la cota superior universal
+\[
+P^2 < 289 F^4 Q^3.
+\]
+\item \emph{Invariancia bajo los $8$ perfiles de signos $(\eta, s_J, s_d) \in \{\pm 1\}^3$:} N\'otese que en el Paso~1 las \'unicas propiedades utilizadas de los signos son $\eta^2 = 1$, $s_J^2 = 1$ y $s_d^2 = 1$. En consecuencia, la identidad global del Teorema~\#585 y la extracci\'on de $K_A$ se preservan sin modificaci\'on en las ocho orientaciones de signos del r\'egimen $c = 2$ con $q$ central, tanto para $h = 1$ como para $h > 1$.
+\end{enumerate}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+La demostraci\'on completa est\'a certificada en dos archivos Lean~4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}), detallados en la Tabla~\ref{tab:axiomas585}:
+\begin{itemize}
+\item \path{Teorema585IdentidadGlobalA1C2.lean}: extracto puro del Teorema~\#585 (\path{identidad_global_mod_A1_c2}, axiomas constructivos \path{[propext, Quot.sound]}).
+\item \path{Teorema585IdentidadGlobalA1C2Verificado.lean}: incluye los cuatro motores estructurales y el \path{teorema_585_maestro}, con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{|p{5.2cm}|p{5.6cm}|p{3.4cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas} \\
+\hline
+\path{identidad_global_mod_A1_c2} & Teorema \#585 oficial (Paso~1). & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{generalizacion_anillo_conmutativo_585} & Extensi\'on a anillos conmutativos (Paso~1). & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{divisibilidad_y_extraccion_KA_585} & Extracci\'on cancelada de $K_A$ (Paso~2). & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{identidad_norma_SJ_y_cauchy_schwarz_585} & Norma y Cauchy--Schwarz (Paso~3). & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{testigo_realizacion_y_necesidad_585} & Realizaci\'on $620$ y necesidad $621 \ne 620$ (Paso~4). & \path{propext} \\
+\hline
+\path{teorema_585_maestro} & S\'intesis unificada del paquete. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean~4.36.0 + Mathlib.}
+\label{tab:axiomas585}
+\end{center}
+
+\noindent\textbf{Cierre de alcance.} Quedan certificadas incondicionalmente la identidad global m\'odulo $A_1$, su generalizaci\'on en anillos conmutativos, la extracci\'on de $K_A$ y la cota de Cauchy--Schwarz del Teorema~\#585. Permanecen abiertos el cierre global de $N_3$ y el problema $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}
